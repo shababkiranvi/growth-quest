@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Coach Jude: Growth Quest</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0c1a2b">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <img src="assets/coach.png" alt="Coach Jude" id="coach-avatar">
+      <img src="assets/zaabibi.png" alt="Club" id="club-logo" onerror="this.style.display='none'">
+      <div class="title">
+        <h1>Coach Jude: Growth Quest</h1>
+        <p class="subtitle">Train, eat, sleep, study — level up!</p>
+      </div>
+    </header>
+
+    <section id="coach-callout">
+      <p id="coach-line">Welcome, Zabeer! I'm Coach Jude — let's chase your best growth season. ⭐</p>
+    </section>
+
+    <nav id="tabs">
+      <button class="tab active" data-tab="daily">Daily Quest</button>
+      <button class="tab" data-tab="height">Height Log</button>
+      <button class="tab" data-tab="progress">Progress</button>
+      <button class="tab" data-tab="settings">Settings</button>
+    </nav>
+
+    <main>
+      <section class="panel active" id="panel-daily">
+        <div class="date-row">
+          <input type="date" id="log-date">
+          <button id="today-btn">Today</button>
+        </div>
+
+        <div class="card">
+          <h3>Sleep</h3>
+          <label>Hours slept:
+            <input type="number" id="sleep-hours" min="0" max="14" step="0.25" placeholder="e.g., 9.5">
+          </label>
+          <label>Lights out before 9:45 PM?
+            <input type="checkbox" id="sleep-early">
+          </label>
+        </div>
+
+        <div class="card">
+          <h3>Homework</h3>
+          <label>Finished before:
+            <select id="hw-finish">
+              <option value="none">Not finished</option>
+              <option value="20:00">8:00 PM or earlier</option>
+              <option value="21:00">9:00 PM</option>
+              <option value="late">After 9:00 PM</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="card">
+          <h3>Nutrition (tick what you ate today)</h3>
+          <div class="grid2">
+            <label><input type="checkbox" class="food" value="dairy"> Milk/yogurt (1 cup)</label>
+            <label><input type="checkbox" class="food" value="protein"> Protein (egg/fish/chicken/daal)</label>
+            <label><input type="checkbox" class="food" value="veg"> Vegetables (1 cup)</label>
+            <label><input type="checkbox" class="food" value="fruit"> Fruit (banana/apple/others)</label>
+            <label><input type="checkbox" class="food" value="whole-egg"> Whole egg (incl. yolk)</label>
+            <label><input type="checkbox" class="food" value="water"> Water ≥ 6 cups</label>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Training</h3>
+          <div class="grid2">
+            <label><input type="checkbox" class="act" value="football"> Football training/match</label>
+            <label><input type="checkbox" class="act" value="karate"> Karate session</label>
+          </div>
+          <label>Jump rope (total skips):
+            <input type="number" id="skips" min="0" step="1" placeholder="e.g., 200">
+          </label>
+        </div>
+
+        <div class="card">
+          <h3>Screen Time</h3>
+          <label>TV/YouTube/Gaming ≤ 60 min?
+            <input type="checkbox" id="screen-limit">
+          </label>
+        </div>
+
+        <div class="actions">
+          <button id="save-day">Save Day & Score</button>
+          <div id="score-out"></div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-height">
+        <div class="card">
+          <h3>Log height</h3>
+          <div class="grid2">
+            <label>Height (inches): <input type="number" id="height-in" step="0.01" min="0"></label>
+            <label>Date: <input type="date" id="height-date"></label>
+          </div>
+          <button id="add-height">Add</button>
+        </div>
+
+        <div class="card">
+          <h3>Your growth</h3>
+          <canvas id="height-chart" width="360" height="220"></canvas>
+          <p class="tiny">Tip: measure monthly, same time of day, barefoot, back to wall.</p>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-progress">
+        <div class="card">
+          <h3>Level & Badges</h3>
+          <p id="level-line"></p>
+          <div id="badges" class="badges"></div>
+        </div>
+
+        <div class="card">
+          <h3>History</h3>
+          <div id="history"></div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-settings">
+        <div class="card">
+          <h3>Profile</h3>
+          <label>Name: <input type="text" id="kid-name" placeholder="Zabeer Ibrahim Kashem"></label>
+          <label>Date of Birth: <input type="date" id="kid-dob"></label>
+          <label>Starting height (in): <input type="number" id="start-height" step="0.01" placeholder="52.75"></label>
+          <button id="save-profile">Save Profile</button>
+        </div>
+
+        <div class="card">
+          <h3>Sync (export/import)</h3>
+          <button id="export-btn">Export data (share/backup)</button>
+          <input type="file" id="import-file" accept=".json">
+          <button id="import-btn">Import data</button>
+          <p class="tiny">Tip: Export on one phone to iCloud/WhatsApp, then import on another to sync.</p>
+        </div>
+
+        <div class="card">
+          <h3>About</h3>
+          <p>Built for fun daily habits that support healthy growth: sleep, nutrition, training, homework, and balanced screen time.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2025 Growth Quest</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
